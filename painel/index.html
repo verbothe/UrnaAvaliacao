@@ -2,8 +2,10 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Painel de Apuração - Igreja Verbo da Vida</title>
+<link rel="icon" href="../icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--amb:#f59e0b;--amb2:#fbbf24;--ambd:#b45309;--ink:#0b0b0c;--bg:#f6f3ea;--card:#fff;--tx:#17171a;--mut:#6b7280;--line:#e7e2d6;--ok:#16a34a;--bad:#dc2626}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--amb:#e8873a;--amb2:#f2a766;--ambd:#d9772d;--ink:#0b0b0c;--bg:#f6f3ea;--card:#fff;--tx:#17171a;--mut:#6b7280;--line:#e7e2d6;--ok:#16a34a;--bad:#dc2626}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111113;--card:#1b1b1e;--tx:#f4f4f5;--mut:#a1a1aa;--line:#2e2e33}}
 :root[data-theme="dark"]{--bg:#111113;--card:#1b1b1e;--tx:#f4f4f5;--mut:#a1a1aa;--line:#2e2e33}
@@ -23,7 +25,7 @@ main{max-width:1100px;margin:0 auto;padding:12px 12px 40px}
 .row .nm{flex:0 0 38%;min-width:0;font-size:.9rem}.row .nm small{display:block;color:var(--mut)}.row .bw{flex:1;background:rgba(128,128,128,.2);height:16px;border-radius:8px;overflow:hidden}
 .row .bw i{display:block;height:100%;background:var(--amb);border-radius:8px}.row.top .bw i{background:var(--ok)}.row .v{flex:0 0 76px;text-align:right;font-weight:700;font-size:.88rem}
 .sel{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;font-size:.68rem;padding:1px 6px;margin-left:6px;font-weight:800}
-.pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;margin-bottom:6px}.pod div{background:rgba(245,158,11,.14);border:2px solid var(--amb);border-radius:14px;padding:10px 6px;text-align:center;font-size:.85rem}
+.pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;margin-bottom:6px}.pod div{background:rgba(232,135,58,.14);border:2px solid var(--amb);border-radius:14px;padding:10px 6px;text-align:center;font-size:.85rem}
 .pod div:nth-child(1){order:2;padding-top:22px}.pod div:nth-child(2){order:1}.pod div:nth-child(3){order:3}.pod b{display:block;font-size:1.5rem}
 table{width:100%;border-collapse:collapse;font-size:.84rem}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:.74rem;color:var(--mut);text-transform:uppercase}
 .tw{overflow-x:auto}input[type=search],input[type=number],select{padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);font:inherit;background:var(--card);color:var(--tx)}
@@ -31,8 +33,33 @@ table{width:100%;border-collapse:collapse;font-size:.84rem}th,td{padding:7px 6px
 .btn{background:var(--ink);color:var(--amb2);border:2px solid var(--amb);border-radius:10px;padding:9px 14px;font:inherit;font-weight:800;cursor:pointer;font-size:.85rem}.btn.s{background:var(--card);color:var(--tx);border-color:var(--line)}
 .dem{background:#fef3c7;color:#92400e;border:1px solid var(--amb);border-radius:10px;padding:8px 12px;font-size:.85rem;margin-bottom:10px;font-weight:700}
 .drop{border:2px dashed var(--amb);border-radius:14px;padding:16px;text-align:center;cursor:pointer}small,.mut{color:var(--mut)}
+
+/* ===== Identidade visual do app Verbo da Vida · Uma Nova História ===== */
+:root:root:root{color-scheme:dark;--amb:#e8873a;--amb2:#f2a766;--ambd:#d9772d;--ink:#0b1f21;--bg:#0d2d30;--card:rgba(255,255,255,.05);--tx:#f6ecd6;--mut:#a9b8b2;--line:rgba(130,210,200,.22);--ok:#3dbd8b;--bad:#e5634d}
+html{background:#0d2d30}
+body{background:linear-gradient(180deg,#0d2d30 0%,#10231f 55%,#1d1713 100%) fixed;color:var(--tx)}
+h1,h2,h3,.titulo,.mbox h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+header{background:linear-gradient(rgba(13,45,48,.5),rgba(13,45,48,.94)),url(../fundo.jpg) center/cover;border-bottom:3px solid var(--amb);text-align:center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 14px}
+.lg{display:block;margin:0 auto 8px;height:clamp(52px,13vw,80px);width:auto}
+header h1{color:var(--tx);font-size:clamp(.95rem,3vw,1.2rem);font-weight:600;letter-spacing:.01em}
+header p{color:#cfe0da}
+.card,.mbox,.regras{border-radius:20px}
+.card{background:var(--card);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.mbox{background:#112c2d;border:1px solid var(--line);border-top:5px solid var(--amb)}
+.nota{background:rgba(232,135,58,.14);border-color:rgba(232,135,58,.55)}
+.regras{background:rgba(0,0,0,.28);border-left-color:var(--amb)}
+.urna{background:linear-gradient(#efe6cf,#d6cbac);border-color:#a59c82;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.tec{background:#1d3a36}.box.cur{border-color:var(--amb);box-shadow:0 0 0 .1em rgba(232,135,58,.5)}
+#lista div{background:rgba(232,135,58,.1)}#lista b{color:var(--amb2)}
+.chip input:focus-visible+span,.mbox input:focus,.mbox select:focus{outline-color:rgba(232,135,58,.55)}
+input,select,textarea{color-scheme:dark}
+.mbox input[type=text],.mbox select,.mbox textarea,#busca,input[type=search],input[type=number],select{background:rgba(255,255,255,.07);border-color:var(--line);color:var(--tx)}
+.er{color:#ff8a73}
+.seg button.on{background:rgba(232,135,58,.18)}
+.pod div{background:rgba(232,135,58,.14)}
+.drop{border-color:var(--amb)}
 </style></head><body>
-<header><h1>Igreja Verbo da Vida - Marcolândia/PI</h1><p>Painel de apuração · uso exclusivo do responsável</p></header>
+<header><img class="lg" src="../logo-branca.png" alt="Uma Nova História"><h1>Igreja Verbo da Vida - Marcolândia/PI</h1><p>Painel de apuração · uso exclusivo do responsável</p></header>
 <main>
 <div class="bar"><div class="seg" id="seg"></div><div class="tabs" id="tabs"></div><div id="live" style="margin-left:auto;font-size:.82rem;color:var(--mut)"></div></div>
 <div id="dem"></div><div id="view"></div>
@@ -71,7 +98,7 @@ function alertas(S){const A=[],by={};
   s._a=f;if(f.length)A.push({i,s,f})});
  return A}
 function donut(a,b,c){const t=a+b+c||1,R=42,C=2*Math.PI*R;let o=0;const seg=(v,col)=>{const l=v/t*C,e='<circle r="'+R+'" cx="55" cy="55" fill="none" stroke="'+col+'" stroke-width="16" stroke-dasharray="'+l+' '+(C-l)+'" stroke-dashoffset="'+(-o)+'" transform="rotate(-90 55 55)"/>';o+=l;return e};
- return '<svg viewBox="0 0 110 110" width="130" height="130"><circle r="'+R+'" cx="55" cy="55" fill="none" stroke="rgba(128,128,128,.2)" stroke-width="16"/>'+seg(a,"#f59e0b")+seg(b,"#9ca3af")+seg(c,"#dc2626")+'<text x="55" y="52" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">'+(a+b+c)+'</text><text x="55" y="66" text-anchor="middle" font-size="8" fill="#888">votos</text></svg>'}
+ return '<svg viewBox="0 0 110 110" width="130" height="130"><circle r="'+R+'" cx="55" cy="55" fill="none" stroke="rgba(128,128,128,.2)" stroke-width="16"/>'+seg(a,"#e8873a")+seg(b,"#9ca3af")+seg(c,"#dc2626")+'<text x="55" y="52" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">'+(a+b+c)+'</text><text x="55" y="66" text-anchor="middle" font-size="8" fill="#888">votos</text></svg>'}
 const pct=(a,b)=>b?(a/b*100).toFixed(1).replace(".",",")+"%":"0%";
 function vApuracao(){const d=calc(),T=TIPOS[tipo],n=d.S.length,esp=+ESP[tipo]||0;
  const k=(c,v,l)=>'<div class="card kpi '+c+'"><b>'+v+'</b><span>'+l+'</span></div>';

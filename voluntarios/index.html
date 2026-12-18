@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#0d2d30">
 <title>Urna de Avaliação - Igreja Verbo da Vida</title>
+<link rel="icon" href="../icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--amb:#f59e0b;--amb2:#fbbf24;--ambd:#b45309;--ink:#0b0b0c;--bg:#faf7f0;--card:#fff;--tx:#17171a;--mut:#6b7280;--line:#e7e2d6}
+:root{--amb:#e8873a;--amb2:#f2a766;--ambd:#d9772d;--ink:#0b0b0c;--bg:#faf7f0;--card:#fff;--tx:#17171a;--mut:#6b7280;--line:#e7e2d6}
 @media (prefers-color-scheme:dark){:root{--bg:#121214;--card:#1c1c1f;--tx:#f4f4f5;--mut:#a1a1aa;--line:#2e2e33}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -20,7 +22,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-
 .titulo{font-size:1.2em;font-weight:800;margin:.1em 0 .4em}
 .num{display:flex;gap:.4em;align-items:center;margin:.3em 0 .6em}.num .l{font-size:.78em;margin-right:.3em}
 .box{width:1.6em;height:1.9em;border:.12em solid #111;font-size:1.5em;font-weight:800;display:flex;align-items:center;justify-content:center;background:#fff}
-.box.cur{border-color:var(--amb);box-shadow:0 0 0 .1em rgba(245,158,11,.5)}
+.box.cur{border-color:var(--amb);box-shadow:0 0 0 .1em rgba(232,135,58,.5)}
 .info{display:flex;gap:.6em;flex:1;align-items:flex-start;flex-wrap:wrap}.txt{font-size:.82em;flex:1 1 7em;line-height:1.4}
 .foto{position:relative;overflow:hidden;width:6em;height:7.5em;border:.1em solid #333;background:linear-gradient(160deg,var(--amb2),var(--ambd));display:flex;align-items:center;justify-content:center;font-weight:800;color:#111;flex:none}
 .foto span{font-size:2.2em}
@@ -41,20 +43,20 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
 .card h2{margin:0 0 10px;font-size:1.05rem}
 #lista{display:grid;gap:6px}
-#lista div{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:10px;background:rgba(245,158,11,.08);font-size:.92rem}
+#lista div{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:10px;background:rgba(232,135,58,.08);font-size:.92rem}
 #lista b{min-width:28px;color:var(--ambd);font-size:1rem}#lista small{color:var(--mut)}
 @media (min-width:900px){#lista{max-height:640px;overflow:auto}}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:14px;z-index:10}
 .mbox{background:var(--card);color:var(--tx);max-width:560px;width:100%;max-height:92vh;overflow:auto;border-radius:20px;padding:20px;border-top:5px solid var(--amb)}
 .mbox h2{margin:0 0 6px;font-size:1.2rem}.mbox h3{font-size:.95rem;margin:16px 0 6px}
-.nota{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.5);border-radius:12px;padding:10px 12px;font-size:.85rem;margin:8px 0}
+.nota{background:rgba(232,135,58,.12);border:1px solid rgba(232,135,58,.5);border-radius:12px;padding:10px 12px;font-size:.85rem;margin:8px 0}
 .mbox input[type=text],.mbox select,.mbox textarea{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);font:inherit;background:var(--card);color:var(--tx)}
-.mbox input[type=text]:focus,.mbox select:focus,.mbox textarea:focus{outline:3px solid rgba(245,158,11,.45);border-color:var(--amb)}
+.mbox input[type=text]:focus,.mbox select:focus,.mbox textarea:focus{outline:3px solid rgba(232,135,58,.45);border-color:var(--amb)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{position:relative}
 .chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
 .chip span{display:block;padding:9px 14px;border:1.5px solid var(--line);border-radius:999px;font-size:.9rem}
 .chip input:checked+span{background:var(--amb);border-color:var(--amb);color:#111;font-weight:700}
-.chip input:focus-visible+span{outline:3px solid rgba(245,158,11,.5)}
+.chip input:focus-visible+span{outline:3px solid rgba(232,135,58,.5)}
 .passo{display:inline-block;background:var(--amb);color:#111;font-weight:800;font-size:.78rem;border-radius:999px;padding:3px 12px;margin:0 0 10px}
 .regras{background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem;border-left:5px solid var(--amb)}
 .regras b:first-child{color:var(--amb2);font-size:1rem}.regras ol{margin:8px 0 0;padding-left:20px}.regras li{margin:6px 0}
@@ -62,20 +64,45 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-
 .btn{background:var(--ink);color:var(--amb2);border:2px solid var(--amb);border-radius:12px;padding:12px 20px;font-size:1rem;font-weight:800;cursor:pointer;margin:10px 8px 0 0}
 .btn.pri{background:var(--amb);color:#111}.btn:disabled{opacity:.55}
 #busca{width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);font:inherit;background:var(--card);color:var(--tx);margin:6px 0 4px}
-#busca:focus{outline:3px solid rgba(245,158,11,.45);border-color:var(--amb)}
+#busca:focus{outline:3px solid rgba(232,135,58,.45);border-color:var(--amb)}
 .dica{font-size:.8rem;color:var(--mut);margin:4px 0 8px}
 #lista{display:block}
 #lista details{border:1px solid var(--line);border-radius:12px;margin:6px 0;overflow:hidden}
-#lista summary{cursor:pointer;padding:10px 12px;font-weight:700;background:rgba(245,158,11,.1);list-style:none;display:flex;justify-content:space-between}
+#lista summary{cursor:pointer;padding:10px 12px;font-weight:700;background:rgba(232,135,58,.1);list-style:none;display:flex;justify-content:space-between}
 #lista summary::-webkit-details-marker{display:none}
 #lista summary span{color:var(--ambd);font-weight:800}
 #lista .it{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;color:var(--tx);border:0;border-top:1px solid var(--line);padding:9px 12px;font:inherit;cursor:pointer}
-#lista .it:hover{background:rgba(245,158,11,.12)}
+#lista .it:hover{background:rgba(232,135,58,.12)}
 #lista .it b{min-width:2em;background:var(--ink);color:var(--amb2);border-radius:8px;text-align:center;padding:2px 4px;font-size:.9rem}
 #lista .it span{color:var(--tx);font-size:.95rem}
+
+/* ===== Identidade visual do app Verbo da Vida · Uma Nova História ===== */
+:root:root:root{color-scheme:dark;--amb:#e8873a;--amb2:#f2a766;--ambd:#d9772d;--ink:#0b1f21;--bg:#0d2d30;--card:rgba(255,255,255,.05);--tx:#f6ecd6;--mut:#a9b8b2;--line:rgba(130,210,200,.22);--ok:#3dbd8b;--bad:#e5634d}
+html{background:#0d2d30}
+body{background:linear-gradient(180deg,#0d2d30 0%,#10231f 55%,#1d1713 100%) fixed;color:var(--tx)}
+h1,h2,h3,.titulo,.mbox h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+header{background:linear-gradient(rgba(13,45,48,.5),rgba(13,45,48,.94)),url(../fundo.jpg) center/cover;border-bottom:3px solid var(--amb);text-align:center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 14px}
+.lg{display:block;margin:0 auto 8px;height:clamp(52px,13vw,80px);width:auto}
+header h1{color:var(--tx);font-size:clamp(.95rem,3vw,1.2rem);font-weight:600;letter-spacing:.01em}
+header p{color:#cfe0da}
+.card,.mbox,.regras{border-radius:20px}
+.card{background:var(--card);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.mbox{background:#112c2d;border:1px solid var(--line);border-top:5px solid var(--amb)}
+.nota{background:rgba(232,135,58,.14);border-color:rgba(232,135,58,.55)}
+.regras{background:rgba(0,0,0,.28);border-left-color:var(--amb)}
+.urna{background:linear-gradient(#efe6cf,#d6cbac);border-color:#a59c82;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.tec{background:#1d3a36}.box.cur{border-color:var(--amb);box-shadow:0 0 0 .1em rgba(232,135,58,.5)}
+#lista div{background:rgba(232,135,58,.1)}#lista b{color:var(--amb2)}
+.chip input:focus-visible+span,.mbox input:focus,.mbox select:focus{outline-color:rgba(232,135,58,.55)}
+input,select,textarea{color-scheme:dark}
+.mbox input[type=text],.mbox select,.mbox textarea,#busca,input[type=search],input[type=number],select{background:rgba(255,255,255,.07);border-color:var(--line);color:var(--tx)}
+.er{color:#ff8a73}
+.seg button.on{background:rgba(232,135,58,.18)}
+.pod div{background:rgba(232,135,58,.14)}
+.drop{border-color:var(--amb)}
 </style></head>
 <body>
-<header class="top"><h1>Igreja Verbo da Vida - Marcolândia/PI</h1><p>Votação dos 3 melhores voluntários · dinâmica de comunhão entre líderes e voluntários</p></header>
+<header class="top"><img class="lg" src="../logo-branca.png" alt="Uma Nova História"><h1>Igreja Verbo da Vida - Marcolândia/PI</h1><p>Votação dos 3 melhores voluntários · dinâmica de comunhão entre líderes e voluntários</p></header>
 <main class="wrap">
  <section class="urna" aria-label="Urna eletrônica">
   <div class="tela" id="tela"></div>
