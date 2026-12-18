@@ -73,10 +73,10 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-
  <aside class="card"><div id="regras"></div><h2 style="margin-top:16px">Números dos líderes</h2><div id="lista"></div></aside>
 </main>
 <div class="modal" id="modal"><div class="mbox" id="mb"></div></div>
+<script src="firebase-config.js"></script>
 <script>
 const L=[["Oseias e Ariane",""],["Felipe e Morgana",""],["Queila e Wilson","Diáconos"],["Breno e Rebeca","Acolhe/Evangelismo"],["Dhjuam e Mariana","Abraço"],["Adairlan e Aline","Jovens e adolescentes"],["Venicius e Bruna","Infantil"],["Vanessa e Samy","Comunicação"],["Igor","Sonoplastia"],["Jonas","Louvor"],["Gil e Erlania","Social"],["Milene","Verbo Shop"],["Aparecida","Verbo Café"],["Maila","Connecte"],["Delzuite e Edna Gardênia","Oração"],["Queila","Eventos"],["Edna Gardênia e Janaína","Mulheres"],["Maycon e Érika","Gestão de Culto"],["Roberio","Segurança"],["Sandro","Trânsito"],["Paullo Rossi","Homens"]];
-const FORM_ID="262868986267077";
-const CAMPOS={nome:"q2_textbox0",dep:"q3_dropdown1",v:["q4_dropdown2","q5_dropdown3","q6_dropdown4"]}; // nomes dos campos no Jotform
+const COLECAO="votos_liderados"; // coleção no Firestore
 const DEPS=L.filter(x=>x[1]).map(x=>x[1]).concat(["Não participo de nenhum departamento"]);
 const CHAVE="verbo_votou",LIBERAR="verbo21"; // para liberar um aparelho: abra o site com ?liberar=verbo21
 try{if(new URLSearchParams(location.search).get("liberar")===LIBERAR)localStorage.removeItem(CHAVE)}catch(e){}
@@ -147,16 +147,16 @@ function revisar(){
  $("modal").style.display="flex";
 }
 function refazer(){ESC=[];ESCN=[];d="";modo="v";$("modal").style.display="none";render()}
+const slug=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 async function postar(){
- const fd=new FormData(),add=(k,x)=>fd.append(k,x);
- add("formID",FORM_ID);add("simple_spc",FORM_ID+"-"+FORM_ID);add(CAMPOS.nome,NOME);add(CAMPOS.dep,DEPT);
- ESC.forEach((x,i)=>add(CAMPOS.v[i],x));
- try{await fetch("https://submit.jotform.com/submit/"+FORM_ID,{method:"POST",mode:"no-cors",body:fd});return true}catch(e){return false}
+ try{await window.fb.enviar(COLECAO,slug(NOME),{quem:NOME,dep:DEPT,votos:ESC});return "ok"}
+ catch(e){return e&&e.code==="permission-denied"?"dup":"erro"}
 }
 async function enviar(){
  $("mb").innerHTML='<h2>Enviando seus votos…</h2><p>Aguarde um instante.</p>';
- const ok=await postar();
- if(ok){marcar();beep(600,150);setTimeout(()=>beep(600,350),180);$("mb").innerHTML='<h2>✅ Votos registrados</h2><ol>'+ESC.map(x=>'<li>'+x+'</li>').join("")+'</ol><p>Obrigado por participar!</p><button class="btn pri" onclick="novo()">Concluir</button>'}
+ const r=await postar();
+ if(r==="dup"){$("mb").innerHTML='<h2>Este nome já votou</h2><p>Cada pessoa vota uma única vez. Se você escolheu o nome errado, avise o responsável.</p><button class="btn pri" onclick="location.reload()">Voltar</button>';return}
+ if(r==="ok"){marcar();beep(600,150);setTimeout(()=>beep(600,350),180);$("mb").innerHTML='<h2>✅ Votos registrados</h2><ol>'+ESC.map(x=>'<li>'+x+'</li>').join("")+'</ol><p>Obrigado por participar!</p><button class="btn pri" onclick="novo()">Concluir</button>'}
  else $("mb").innerHTML='<h2>Não foi possível enviar</h2><p>Verifique sua internet e tente de novo.</p><button class="btn pri" onclick="enviar()">Tentar de novo</button>';
 }
 function novo(){$("modal").style.display="none";d="";modo="v";render()}
@@ -191,4 +191,10 @@ $("lista").innerHTML=L.map((c,i)=>'<div><b>'+num(i)+'</b><span>'+c[0]+(c[1]?' <s
 $("regras").innerHTML=REGRAS;
 render();
 if(!jaVotou())abrirIdent();
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getFirestore,doc,setDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+if(!/COLE/.test(FIREBASE_CONFIG.apiKey)){const db=getFirestore(initializeApp(FIREBASE_CONFIG));
+window.fb={enviar:(col,id,dados)=>setDoc(doc(db,col,id),{...dados,t:serverTimestamp()})}}
 </script></body></html>
