@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel de Apuração - Igreja Verbo da Vida</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--amb:#f59e0b;--amb2:#fbbf24;--ambd:#b45309;--ink:#0b0b0c;--bg:#f6f3ea;--card:#fff;--tx:#17171a;--mut:#6b7280;--line:#e7e2d6;--ok:#16a34a;--bad:#dc2626}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111113;--card:#1b1b1e;--tx:#f4f4f5;--mut:#a1a1aa;--line:#2e2e33}}
+:root[data-theme="dark"]{--bg:#111113;--card:#1b1b1e;--tx:#f4f4f5;--mut:#a1a1aa;--line:#2e2e33}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+header{background:var(--ink);color:#fff;padding:14px 16px;border-bottom:4px solid var(--amb)}
+header h1{margin:0;font-size:clamp(1rem,3.4vw,1.5rem);color:var(--amb2)}header p{margin:2px 0 0;font-size:.82rem;color:#d4d4d8}
+main{max-width:1100px;margin:0 auto;padding:12px 12px 40px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 12px}
+.seg,.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.tabs button{border:1.5px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--amb2);border-color:var(--amb)}.tabs button.on{background:var(--amb);color:#111;border-color:var(--amb)}
+.grid{display:grid;gap:12px}.k4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card h2{margin:0 0 10px;font-size:1rem}.kpi b{display:block;font-size:1.9rem;line-height:1.1}.kpi span{font-size:.78rem;color:var(--mut)}
+.kpi.a{border-left:5px solid var(--amb)}.kpi.g{border-left:5px solid var(--ok)}.kpi.r{border-left:5px solid var(--bad)}.kpi.n{border-left:5px solid #71717a}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}.row .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(160deg,var(--amb2),var(--ambd));color:#111;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.row .nm{flex:0 0 38%;min-width:0;font-size:.9rem}.row .nm small{display:block;color:var(--mut)}.row .bw{flex:1;background:rgba(128,128,128,.2);height:16px;border-radius:8px;overflow:hidden}
+.row .bw i{display:block;height:100%;background:var(--amb);border-radius:8px}.row.top .bw i{background:var(--ok)}.row .v{flex:0 0 76px;text-align:right;font-weight:700;font-size:.88rem}
+.sel{display:inline-block;background:var(--ok);color:#fff;border-radius:6px;font-size:.68rem;padding:1px 6px;margin-left:6px;font-weight:800}
+.pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;margin-bottom:6px}.pod div{background:rgba(245,158,11,.14);border:2px solid var(--amb);border-radius:14px;padding:10px 6px;text-align:center;font-size:.85rem}
+.pod div:nth-child(1){order:2;padding-top:22px}.pod div:nth-child(2){order:1}.pod div:nth-child(3){order:3}.pod b{display:block;font-size:1.5rem}
+table{width:100%;border-collapse:collapse;font-size:.84rem}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:.74rem;color:var(--mut);text-transform:uppercase}
+.tw{overflow-x:auto}input[type=search],input[type=number],select{padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);font:inherit;background:var(--card);color:var(--tx)}
+.tag{display:inline-block;border-radius:6px;font-size:.7rem;padding:1px 7px;font-weight:700;margin:1px}.tag.w{background:#fef3c7;color:#92400e}.tag.e{background:#fee2e2;color:#991b1b}.tag.o{background:#dcfce7;color:#166534}
+.btn{background:var(--ink);color:var(--amb2);border:2px solid var(--amb);border-radius:10px;padding:9px 14px;font:inherit;font-weight:800;cursor:pointer;font-size:.85rem}.btn.s{background:var(--card);color:var(--tx);border-color:var(--line)}
+.dem{background:#fef3c7;color:#92400e;border:1px solid var(--amb);border-radius:10px;padding:8px 12px;font-size:.85rem;margin-bottom:10px;font-weight:700}
+.drop{border:2px dashed var(--amb);border-radius:14px;padding:16px;text-align:center;cursor:pointer}small,.mut{color:var(--mut)}
+</style></head><body>
+<header><h1>Igreja Verbo da Vida - Marcolândia/PI</h1><p>Painel de apuração · uso exclusivo do responsável</p></header>
+<main>
+<div class="bar"><div class="seg" id="seg"></div><div class="tabs" id="tabs"></div><div id="live" style="margin-left:auto;font-size:.82rem;color:var(--mut)"></div></div>
+<div id="dem"></div><div id="view"></div>
+</main>
+<script>
+const LEADERS=[{"n":"01","nome":"Oseias e Ariane","dep":""},{"n":"02","nome":"Felipe e Morgana","dep":""},{"n":"03","nome":"Queila e Wilson","dep":"Diáconos"},{"n":"04","nome":"Breno e Rebeca","dep":"Acolhe/Evangelismo"},{"n":"05","nome":"Dhjuam e Mariana","dep":"Abraço"},{"n":"06","nome":"Adairlan e Aline","dep":"Jovens e adolescentes"},{"n":"07","nome":"Venicius e Bruna","dep":"Infantil"},{"n":"08","nome":"Vanessa e Samy","dep":"Comunicação"},{"n":"09","nome":"Igor","dep":"Sonoplastia"},{"n":"10","nome":"Jonas","dep":"Louvor"},{"n":"11","nome":"Gil e Erlania","dep":"Social"},{"n":"12","nome":"Milene","dep":"Verbo Shop"},{"n":"13","nome":"Aparecida","dep":"Verbo Café"},{"n":"14","nome":"Maila","dep":"Connecte"},{"n":"15","nome":"Delzuite e Edna Gardênia","dep":"Oração"},{"n":"16","nome":"Queila","dep":"Eventos"},{"n":"17","nome":"Edna Gardênia e Janaína","dep":"Mulheres"},{"n":"18","nome":"Maycon e Érika","dep":"Gestão de Culto"},{"n":"19","nome":"Roberio","dep":"Segurança"},{"n":"20","nome":"Sandro","dep":"Trânsito"},{"n":"21","nome":"Paullo Rossi","dep":"Homens"}];
+const VOL=[{"n":"01","nome":"Ana Paula","deps":["Louvor"]},{"n":"02","nome":"Dhjuam Pablo","deps":["Louvor"]},{"n":"03","nome":"Douglas","deps":["Louvor","Consolidar"]},{"n":"04","nome":"Edna Rafaela","deps":["Louvor","Verbo Comunicação"]},{"n":"05","nome":"Eloan","deps":["Louvor"]},{"n":"06","nome":"Emanuel Duarte","deps":["Louvor","Verbo Comunicação"]},{"n":"07","nome":"Jonas","deps":["Louvor","Diaconato"]},{"n":"08","nome":"Lanna Sério","deps":["Louvor","Consolidar","Verbo Crianças"]},{"n":"09","nome":"Leandro Farias","deps":["Louvor","Diaconato"]},{"n":"10","nome":"Mariana","deps":["Louvor","Oração"]},{"n":"11","nome":"Manoel","deps":["Louvor"]},{"n":"12","nome":"Morgana Evellyn","deps":["Louvor","Verbo Crianças"]},{"n":"13","nome":"Paulo Cenny","deps":["Louvor"]},{"n":"14","nome":"Pedro Lucas","deps":["Louvor","Verbo Comunicação"]},{"n":"15","nome":"Queila","deps":["Louvor","Diaconato","Verbo Crianças"]},{"n":"16","nome":"Raquel Rodrigues","deps":["Louvor","Consolidar"]},{"n":"17","nome":"Ravenna Rodrigues","deps":["Louvor"]},{"n":"18","nome":"Rawane","deps":["Louvor","Verbo Crianças"]},{"n":"19","nome":"Samy Campos","deps":["Louvor","Verbo Comunicação","Verbo Crianças"]},{"n":"20","nome":"Sislley","deps":["Louvor"]},{"n":"21","nome":"Valdizar","deps":["Louvor","Verbo Comunicação","Guardiões"]},{"n":"22","nome":"Venicius Rodrigues","deps":["Louvor","Diaconato","Guardiões"]},{"n":"23","nome":"Wilson","deps":["Louvor","Diaconato"]},{"n":"24","nome":"Anyelle","deps":["Verbo Comunicação","Gestão de Culto"]},{"n":"25","nome":"Ana Eduarda","deps":["Verbo Comunicação"]},{"n":"26","nome":"Davi Miranda","deps":["Verbo Comunicação","Verbo Café"]},{"n":"27","nome":"Érika Hioanny","deps":["Verbo Comunicação","Gestão de Culto","Verbo Crianças"]},{"n":"28","nome":"Gabriel","deps":["Verbo Comunicação"]},{"n":"29","nome":"Giulianny","deps":["Verbo Comunicação","Gestão de Culto"]},{"n":"30","nome":"Joanna","deps":["Verbo Comunicação","Verbo Crianças"]},{"n":"31","nome":"Mona","deps":["Verbo Comunicação","Verbo Crianças"]},{"n":"32","nome":"Maila Arlete","deps":["Verbo Comunicação","Connecte"]},{"n":"33","nome":"Arianne Carvalho","deps":["Verbo Comunicação","Consolidar"]},{"n":"34","nome":"Maria Eduarda","deps":["Verbo Comunicação","Gestão de Culto"]},{"n":"35","nome":"Murilo Carvalho","deps":["Verbo Comunicação","Verbo Crianças"]},{"n":"36","nome":"Paulo Henrique","deps":["Verbo Comunicação"]},{"n":"37","nome":"Roberio","deps":["Verbo Comunicação","Verbo Crianças"]},{"n":"38","nome":"Ryan Christian","deps":["Verbo Comunicação"]},{"n":"39","nome":"Glenda","deps":["Verbo Comunicação","Gestão de Culto"]},{"n":"40","nome":"Dalva Lopes","deps":["Connecte","Verbo Café"]},{"n":"41","nome":"Luciete Silva","deps":["Verbo Café","Verbo Crianças"]},{"n":"42","nome":"Talita","deps":["Connecte","Verbo Crianças"]},{"n":"43","nome":"Oseias","deps":["Consolidar"]},{"n":"44","nome":"Vanessa","deps":["Consolidar","Gestão de Culto"]},{"n":"45","nome":"Maycon","deps":["Gestão de Culto"]},{"n":"46","nome":"Túlio","deps":["Gestão de Culto"]},{"n":"47","nome":"Milene","deps":["Verbo Shop"]},{"n":"48","nome":"Thais","deps":["Verbo Shop","Oração","Verbo Crianças"]},{"n":"49","nome":"Aline","deps":["Verbo Shop"]},{"n":"50","nome":"Valdenha","deps":["Verbo Shop","Verbo Café"]},{"n":"51","nome":"Djanes Andrade","deps":["Verbo Shop","Oração","Diaconato"]},{"n":"52","nome":"Maisa","deps":["Verbo Shop","Diaconato","Verbo Crianças"]},{"n":"53","nome":"Cleide","deps":["Verbo Café","Trânsito","Diaconato"]},{"n":"54","nome":"Adriana","deps":["Verbo Café"]},{"n":"55","nome":"Claudia","deps":["Verbo Café"]},{"n":"56","nome":"Eliane Fernandes","deps":["Verbo Café","Verbo Crianças"]},{"n":"57","nome":"Fátima","deps":["Verbo Café"]},{"n":"58","nome":"Gil","deps":["Verbo Café","Diaconato","Guardiões"]},{"n":"59","nome":"Marlene","deps":["Verbo Café","Oração"]},{"n":"60","nome":"Maria Reis","deps":["Verbo Café"]},{"n":"61","nome":"Silvanete","deps":["Verbo Café"]},{"n":"62","nome":"Belinha","deps":["Verbo Café"]},{"n":"63","nome":"Sthefany Silva","deps":["Verbo Café","Verbo Crianças"]},{"n":"64","nome":"Delzuite","deps":["Oração"]},{"n":"65","nome":"Tatiane","deps":["Oração","Verbo Crianças"]},{"n":"66","nome":"Gardênia","deps":["Oração"]},{"n":"67","nome":"Andréia","deps":["Oração"]},{"n":"68","nome":"Catarina","deps":["Oração"]},{"n":"69","nome":"Amanda","deps":["Oração"]},{"n":"70","nome":"Luzinete","deps":["Oração"]},{"n":"71","nome":"Sandro","deps":["Trânsito","Diaconato","Guardiões"]},{"n":"72","nome":"Felipe","deps":["Trânsito","Diaconato","Verbo Crianças"]},{"n":"73","nome":"Gustavo","deps":["Trânsito","Diaconato"]},{"n":"74","nome":"Jackson","deps":["Trânsito","Diaconato","Verbo Crianças"]},{"n":"75","nome":"Jaqueline","deps":["Diaconato"]},{"n":"76","nome":"Antônio","deps":["Diaconato"]},{"n":"77","nome":"Laís Lima","deps":["Diaconato"]},{"n":"78","nome":"Vicente","deps":["Diaconato"]},{"n":"79","nome":"Breno Ricardo","deps":["Diaconato"]},{"n":"80","nome":"Aparecida","deps":["Diaconato"]},{"n":"81","nome":"Flávia","deps":["Diaconato"]},{"n":"82","nome":"Paulo Rossi","deps":["Diaconato"]},{"n":"83","nome":"Stanley","deps":["Guardiões"]},{"n":"84","nome":"Cícero","deps":["Guardiões"]},{"n":"85","nome":"Mateus","deps":["Guardiões"]},{"n":"86","nome":"Andrea","deps":["Verbo Crianças"]},{"n":"87","nome":"Andressa","deps":["Verbo Crianças"]},{"n":"88","nome":"Cristina","deps":["Verbo Crianças"]},{"n":"89","nome":"Duda","deps":["Verbo Crianças"]},{"n":"90","nome":"Erlania","deps":["Verbo Crianças"]},{"n":"91","nome":"Helem","deps":["Verbo Crianças"]},{"n":"92","nome":"Heloísa","deps":["Verbo Crianças"]},{"n":"93","nome":"Isamara","deps":["Verbo Crianças"]},{"n":"94","nome":"Jannaina","deps":["Verbo Crianças"]},{"n":"95","nome":"Natália","deps":["Verbo Crianças"]},{"n":"96","nome":"Raissa","deps":["Verbo Crianças"]},{"n":"97","nome":"Lucimeire","deps":["Verbo Crianças"]},{"n":"98","nome":"Antônia","deps":["Verbo Crianças"]},{"n":"99","nome":"Luciene","deps":["Connecte","Oração","Verbo Crianças"]},{"n":"00","nome":"Cici","deps":["Outros"]}];
+const LID=[["Oseias (Discipulado e Consolidar)","Oseias"],["Ariane (Discipulado e Consolidar)","Arianne Carvalho"],["Felipe (Casais)","Felipe"],["Morgana (Casais)","Morgana Evellyn"],["Queila (Diáconos e Eventos)","Queila"],["Wilson (Diáconos)","Wilson"],["Breno (Acolhe/Evangelismo)","Breno Ricardo"],["Rebeca (Acolhe/Evangelismo)",null],["Dhjuam (Abraço)","Dhjuam Pablo"],["Mariana (Abraço)","Mariana"],["Adairlan (MOVE)",null],["Aline (MOVE)","Aline"],["Emanuel (WAVE)","Emanuel Duarte"],["Mona (WAVE)","Mona"],["Venicius (Verbo Criança)","Venicius Rodrigues"],["Bruna (Verbo Criança)",null],["Igor (Comunicação)",null],["Vanessa (Comunicação)","Vanessa"],["Samy (Comunicação)","Samy Campos"],["Jonas (Louvor)","Jonas"],["Gil (Social)","Gil"],["Erlania (Social)",null],["Milene (Verbo Shop)","Milene"],["Aparecida (Verbo Café)","Aparecida"],["Maila (Connecte)","Maila Arlete"],["Delzuite (Oração)","Delzuite"],["Edna Gardênia (Oração e Mulheres)","Gardênia"],["Janaína (Mulheres)",null],["Maycon (Gestão de Culto)","Maycon"],["Érika (Gestão de Culto)","Érika Hioanny"],["Roberio (Guardiões)","Roberio"],["Sandro (Trânsito)","Sandro"],["Paullo Rossi (Homens)","Paulo Rossi"]];
+const TIPOS={lideres:{nome:"Liderados → Líderes",cand:"líder",c:Object.fromEntries(LEADERS.map(x=>[x.n,x]))},voluntarios:{nome:"Líderes → Voluntários",cand:"voluntário",c:Object.fromEntries(VOL.map(x=>[x.n,{n:x.n,nome:x.nome,dep:x.deps.join(", ")}]))}};
+const $=id=>document.getElementById(id);
+const norm=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let tipo="lideres",aba="apuracao",demo=false,busca="",DATA={lideres:[],voluntarios:[]},ESP={lideres:"",voluntarios:"33"};
+try{const s=localStorage.getItem("painel_v1");if(s){const o=JSON.parse(s);DATA=o.d||DATA;ESP=o.e||ESP}}catch(e){}
+const salvar=()=>{try{localStorage.setItem("painel_v1",JSON.stringify({d:DATA,e:ESP}))}catch(e){}};
+/* demonstração */
+function mkDemo(){let s=7;const r=n=>{s=(s*9301+49297)%233280;return Math.floor(s/233280*n)};const D={lideres:[],voluntarios:[]};
+ const deps=[...new Set(VOL.flatMap(x=>x.deps))];
+ for(let i=0;i<58;i++){const v=[];while(v.length<3){const x=String(1+(r(10)<7?r(7):r(21))).padStart(2,"0");if(!v.includes(x))v.push(x)}if(r(12)==0)v[2]="B";D.lideres.push({t:"2026-10-1"+(1+r(4))+" "+(8+r(12))+":"+String(r(60)).padStart(2,"0"),who:"Participante "+(i+1),dep:deps[r(deps.length)],v})}
+ for(let i=0;i<24;i++){const v=[];while(v.length<3){const x=String(1+(r(10)<7?r(25):r(98))).padStart(2,"0");if(!v.includes(x))v.push(x)}if(r(10)==0)v[1]="N";D.voluntarios.push({t:"2026-10-1"+(1+r(4))+" "+(8+r(12))+":"+String(r(60)).padStart(2,"0"),who:LID[i][0],dep:"",v})}
+ return D}
+let DEMO=null;
+const subs=()=>demo?(DEMO=DEMO||mkDemo())[tipo]:DATA[tipo];
+function calc(){const S=subs().filter(s=>!oculto(s)),T=TIPOS[tipo],cnt={};let B=0,N=0;
+ S.forEach(s=>s.v.forEach(c=>{if(c==="B")B++;else if(c==="N")N++;else if(c)cnt[c]=(cnt[c]||0)+1}));
+ const valid=Object.values(cnt).reduce((a,b)=>a+b,0);
+ const rank=Object.keys(T.c).map(n=>({...T.c[n],votos:cnt[n]||0})).sort((a,b)=>b.votos-a.votos||a.n.localeCompare(b.n));
+ return {S,valid,B,N,tot:valid+B+N,rank}}
+function alertas(S){const A=[],by={};
+ S.forEach((s,i)=>{(by[norm(s.who)]=by[norm(s.who)]||[]).push(i)});
+ S.forEach((s,i)=>{const f=[];
+  if(by[norm(s.who)].length>1)f.push("Nome repetido");
+  const n=s.v.filter(c=>c&&c!=="B"&&c!=="N");if(new Set(n).size<n.length)f.push("Mesmo nome em 2 votos");
+  if(tipo==="voluntarios"){const L=LID.find(x=>x[0]===s.who);const p=L&&L[1]?VOL.find(q=>q.nome===L[1]):null;if(p&&s.v.includes(p.n))f.push("Votou em si mesmo")}
+  if(s.v.filter(c=>c).length<3)f.push("Votos incompletos");
+  s._a=f;if(f.length)A.push({i,s,f})});
+ return A}
+function donut(a,b,c){const t=a+b+c||1,R=42,C=2*Math.PI*R;let o=0;const seg=(v,col)=>{const l=v/t*C,e='<circle r="'+R+'" cx="55" cy="55" fill="none" stroke="'+col+'" stroke-width="16" stroke-dasharray="'+l+' '+(C-l)+'" stroke-dashoffset="'+(-o)+'" transform="rotate(-90 55 55)"/>';o+=l;return e};
+ return '<svg viewBox="0 0 110 110" width="130" height="130"><circle r="'+R+'" cx="55" cy="55" fill="none" stroke="rgba(128,128,128,.2)" stroke-width="16"/>'+seg(a,"#f59e0b")+seg(b,"#9ca3af")+seg(c,"#dc2626")+'<text x="55" y="52" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">'+(a+b+c)+'</text><text x="55" y="66" text-anchor="middle" font-size="8" fill="#888">votos</text></svg>'}
+const pct=(a,b)=>b?(a/b*100).toFixed(1).replace(".",",")+"%":"0%";
+function vApuracao(){const d=calc(),T=TIPOS[tipo],n=d.S.length,esp=+ESP[tipo]||0;
+ const k=(c,v,l)=>'<div class="card kpi '+c+'"><b>'+v+'</b><span>'+l+'</span></div>';
+ let h=(subs().length>n?'<div class="dem">⚠ '+(subs().length-n)+' voto(s) fora da contagem (excluídos por você). Veja em Registros.</div>':'')+'<div class="grid k4">'+k("a",n,"Participantes (envios)")+k("g",d.valid,"Votos válidos")+k("n",d.B,"Votos em branco")+k("r",d.N,"Votos nulos")+(esp?k("a",pct(n,esp),"Participação ("+n+" de "+esp+")"):"")+'</div>';
+ const top=d.rank.filter(x=>x.votos>0).slice(0,3);
+ h+='<div class="grid two" style="margin-top:12px"><div class="card"><h2>🏆 Mais votados · 3 primeiros</h2>'+(top.length?'<div class="pod">'+top.map((x,i)=>'<div><b>'+(i+1)+'º</b>'+esc(x.nome)+'<br><small>'+x.votos+' votos · '+pct(x.votos,d.valid)+'</small></div>').join("")+'</div>':'<p class="mut">Ainda sem votos.</p>')+'</div>'
+ +'<div class="card"><h2>Composição dos votos</h2><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">'+donut(d.valid,d.B,d.N)+'<div style="font-size:.88rem"><div><span class="tag w">●</span> Válidos '+pct(d.valid,d.tot)+'</div><div><span class="tag o" style="background:#e5e7eb;color:#374151">●</span> Brancos '+pct(d.B,d.tot)+'</div><div><span class="tag e">●</span> Nulos '+pct(d.N,d.tot)+'</div></div></div></div></div>';
+ const mx=d.rank[0]?d.rank[0].votos:0;
+ h+='<div class="card" style="margin-top:12px"><h2>Apuração por '+T.cand+' <small>(% sobre votos válidos)</small></h2>'+d.rank.map((x,i)=>'<div class="row'+(i<3&&x.votos?' top':'')+'"><div class="av">'+esc(x.nome[0])+'</div><div class="nm"><b>'+x.n+'</b> '+esc(x.nome)+(i<3&&x.votos?'<span class="sel">TOP '+(i+1)+'</span>':'')+(x.dep?'<small>'+esc(x.dep)+'</small>':'')+'</div><div class="bw"><i style="width:'+(mx?x.votos/mx*100:0)+'%"></i></div><div class="v">'+x.votos+' · '+pct(x.votos,d.valid)+'</div></div>').join("")+'</div>';
+ return h}
+function vPart(){const d=calc(),S=d.S,n=S.length;let h='<div class="card"><h2>Participação esperada</h2><label>Total esperado de participantes: <input type="number" min="0" id="esp" value="'+esc(ESP[tipo])+'" style="width:100px" onchange="setEsp(this.value)"></label></div>';
+ if(tipo==="voluntarios"){const v=LID.map(x=>({n:x[0],ok:S.some(s=>s.who===x[0])}));const ok=v.filter(x=>x.ok).length;
+  h+='<div class="card" style="margin-top:12px"><h2>Líderes que já votaram: '+ok+' de '+v.length+' ('+pct(ok,v.length)+')</h2><div class="bw" style="height:14px;background:rgba(128,128,128,.2);border-radius:8px;overflow:hidden"><i style="display:block;height:100%;width:'+(ok/v.length*100)+'%;background:var(--ok)"></i></div><div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">'+v.map(x=>'<span class="tag '+(x.ok?'o':'w')+'">'+(x.ok?'✓ ':'⏳ ')+esc(x.n)+'</span>').join("")+'</div></div>'}
+ else{const m={};S.forEach(s=>{m[s.dep||"(sem departamento)"]=(m[s.dep||"(sem departamento)"]||0)+1});const e=Object.entries(m).sort((a,b)=>b[1]-a[1]),mx=e[0]?e[0][1]:0;
+  h+='<div class="card" style="margin-top:12px"><h2>Participantes por departamento</h2>'+(e.length?e.map(x=>'<div class="row"><div class="nm" style="flex-basis:34%">'+esc(x[0])+'</div><div class="bw"><i style="width:'+x[1]/mx*100+'%"></i></div><div class="v">'+x[1]+'</div></div>').join(""):'<p class="mut">Sem dados.</p>')+'</div>'}
+ return h}
+function setEsp(v){ESP[tipo]=v;salvar();render()}
+const chave=s=>s.id||(s.t+"|"+s.who+"|"+s.v.join(","));
+let HIDE={};try{HIDE=JSON.parse(localStorage.getItem("painel_hide")||"{}")}catch(e){}
+const hk=()=>demo?"demo_"+tipo:tipo;
+const oculto=s=>!!(HIDE[hk()]&&HIDE[hk()][chave(s)]);
+const salvarH=()=>{if(demo)return;try{localStorage.setItem("painel_hide",JSON.stringify(HIDE))}catch(e){}};
+const nomeV=c=>{const T=TIPOS[tipo];return c==="B"?"Branco":c==="N"?"Nulo":c?c+" "+((T.c[c]||{}).nome||"?"):"—"};
+const rowsAll=()=>{const q=norm(busca);return subs().map((s,i)=>({s,i})).filter(x=>!q||norm(x.s.who+" "+x.s.dep+" "+x.s.v.map(nomeV).join(" ")).includes(q))};
+function vReg(){const d=calc();alertas(d.S);const nh=subs().length-d.S.length;
+ return '<div class="card"><h2>Formulários preenchidos ('+d.S.length+(nh?' + '+nh+' fora da contagem':'')+')</h2><p class="mut" style="margin-top:0">Use <b>Excluir</b> para tirar um voto da contagem. Você pode restaurá-lo depois.</p><input type="search" id="bq" placeholder="🔍 Buscar nome, departamento ou voto" value="'+esc(busca)+'" oninput="busca=this.value;rr()" style="width:100%;margin-bottom:8px"><div class="tw" id="tb">'+tabela(rowsAll())+'</div></div>'}
+function tabela(rows){return '<table><tr><th>#</th><th>Data</th><th>Quem votou</th><th>1º</th><th>2º</th><th>3º</th><th>Conferência</th><th></th></tr>'+(rows.length?rows.map(x=>{const h=oculto(x.s),st=h?' style="opacity:.5;text-decoration:line-through"':'';return '<tr><td>'+(x.i+1)+'</td><td>'+esc(x.s.t||"")+'</td><td'+st+'>'+esc(x.s.who)+(x.s.dep?'<br><small>'+esc(x.s.dep)+'</small>':'')+'</td>'+x.s.v.map(c=>'<td'+st+'>'+esc(nomeV(c))+'</td>').join("")+'<td>'+(h?'<span class="tag w">fora da contagem</span>':((x.s._a||[]).map(f=>'<span class="tag e">'+f+'</span>').join("")||'<span class="tag o">ok</span>'))+'</td><td>'+(h?'<button class="btn s" onclick="restaurar('+x.i+')">Restaurar</button>':'<button class="btn s" onclick="excluir('+x.i+')">Excluir</button>')+'</td></tr>'}).join(""):'<tr><td colspan="8" class="mut">Nenhum registro.</td></tr>')+'</table>'}
+function rr(){const d=calc();alertas(d.S);$("tb").innerHTML=tabela(rowsAll())}
+async function excluir(i){
+ const s=subs()[i];if(!s)return;
+ if(!confirm("Tirar este voto da contagem?\n\n"+s.who+(s.t?" · "+s.t:"")+"\n\nVocê pode restaurá-lo depois na aba Registros."))return;
+ const k=hk();(HIDE[k]=HIDE[k]||{})[chave(s)]=1;salvarH();
+ if(!demo&&s.id&&confirm("Quer também APAGAR este voto DEFINITIVAMENTE do Firebase?\n\nIsso não tem volta. Cancelar mantém o voto guardado, apenas fora da contagem do painel.")){
+  try{await window.fbp.del(COL[tipo],s.id);delete HIDE[k][chave(s)];salvarH();alert("Voto apagado. Esta pessoa já pode votar de novo.")}catch(e){alert("Não consegui apagar ("+(e.message||"falha")+"). O voto continua fora da contagem do painel.")}
+ }
+ render()}
+function restaurar(i){const s=subs()[i],k=hk();if(s&&HIDE[k]){delete HIDE[k][chave(s)];salvarH();render()}}
+function vAl(){const A=alertas(calc().S);return '<div class="card"><h2>Conferência: possíveis irregularidades ('+A.length+')</h2><p class="mut" style="margin-top:0">Nome repetido, mesmo '+TIPOS[tipo].cand+' em dois votos, votos incompletos'+(tipo==="voluntarios"?" e líder votando em si mesmo":"")+'. É um aviso para você conferir, não uma anulação automática.</p>'+(A.length?'<div class="tw"><table><tr><th>#</th><th>Quem</th><th>Avisos</th></tr>'+A.map(a=>'<tr><td>'+(a.i+1)+'</td><td>'+esc(a.s.who)+'</td><td>'+a.f.map(f=>'<span class="tag e">'+f+'</span>').join("")+'</td></tr>').join("")+'</table></div>':'<p><span class="tag o">Nada a conferir</span></p>')+'</div>'}
+function vDados(){const n=k=>DATA[k].length;return '<div class="grid two"><div class="card"><h2>Importar dados do Jotform</h2><p class="mut" style="margin-top:0">No Jotform, abra o formulário → <b>Caixa de Envios → Baixar → Excel ou CSV</b>. Depois escolha o arquivo aqui. Os dados ficam só neste navegador e não são enviados a ninguém. O painel reconhece sozinho de qual votação é o arquivo.</p><label class="drop" for="arq">📥 Escolher arquivo (.xlsx ou .csv)<input id="arq" type="file" accept=".xlsx,.xls,.csv" hidden onchange="imp(this.files[0])"></label><p id="msg"></p></div><div class="card"><h2>Dados carregados</h2><p>Liderados → Líderes: <b>'+n("lideres")+'</b> envios<br>Líderes → Voluntários: <b>'+n("voluntarios")+'</b> envios</p><button class="btn s" onclick="limpar()">Apagar dados deste navegador</button> <button class="btn" onclick="demo=!demo;render()">'+(demo?'Sair da demonstração':'Ver demonstração')+'</button></div></div>'}
+function limpar(){if(confirm("Apagar os dados carregados neste navegador?")){DATA={lideres:[],voluntarios:[]};salvar();render()}}
+function code(v){v=String(v==null?"":v).trim();if(!v)return null;if(/branco/i.test(norm(v)))return"B";if(/nulo/i.test(norm(v)))return"N";const m=v.match(/^(\d{1,3})/);return m?m[1].padStart(2,"0"):null}
+function imp(f){if(!f)return;const r=new FileReader(),ext=/\.csv$/i.test(f.name);
+ r.onload=()=>{try{const wb=XLSX.read(r.result,{type:ext?"string":"array",cellDates:true});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:""});
+  const H=rows[0].map(norm),ix=re=>H.findIndex(h=>re.test(h));
+  const vol=ix(/quem e voce|lider/)>=0&&ix(/^1\D{0,2}voto/)>=0,tp=vol?"voluntarios":"lideres";
+  const w=vol?ix(/quem e voce/):ix(/nome completo/),dp=ix(/departamento/),t=ix(/data|date/),v=[1,2,3].map(k=>ix(new RegExp("^"+k+"\\D{0,2}voto")));
+  if(w<0||v.some(x=>x<0))throw new Error("Colunas não reconhecidas");
+  DATA[tp]=rows.slice(1).filter(x=>x.some(c=>String(c).trim())).map(x=>({t:t>=0?String(x[t]):"",who:String(x[w]).trim(),dep:dp>=0?String(x[dp]).trim():"",v:v.map(k=>code(x[k]))}));
+  salvar();demo=false;tipo=tp;aba="apuracao";render()}catch(e){$("msg").innerHTML='<span class="tag e">Não consegui ler este arquivo ('+esc(e.message)+'). Baixe de novo do Jotform.</span>'}};
+ ext?r.readAsText(f,"UTF-8"):r.readAsArrayBuffer(f)}
+const ABAS=[["apuracao","Apuração"],["part","Participação"],["reg","Registros"],["al","Conferência"],["dados","Dados"]];
+function render(){
+ if(!user&&!demo){$('live').textContent=liveTxt();$('seg').innerHTML='';$('tabs').innerHTML='';$('dem').innerHTML='';$('view').innerHTML=loginHtml();return}
+ $("live").textContent=liveTxt();
+ $("seg").innerHTML=Object.entries(TIPOS).map(([k,v])=>'<button class="'+(k===tipo?'on':'')+'" onclick="tipo=\''+k+'\';render();buscar(tipo)">'+v.nome+'</button>').join("");
+ $("tabs").innerHTML=ABAS.map(a=>'<button class="'+(a[0]===aba?'on':'')+'" onclick="aba=\''+a[0]+'\';render()">'+a[1]+'</button>').join("");
+ $("dem").innerHTML=demo?'<div class="dem">MODO DEMONSTRAÇÃO · dados fictícios, só para ver o painel. Em Dados, saia da demonstração.</div>':"";
+ $("view").innerHTML={apuracao:vApuracao,part:vPart,reg:vReg,al:vAl,dados:()=>vLive()+'<div style="height:12px"></div>'+vDados()}[aba]()}
+const COL={lideres:"votos_liderados",voluntarios:"votos_voluntarios"};
+let ult="",err="",user=null,unsubs=[];
+const liveTxt=()=>!window.fbp?"○ Firebase não configurado (firebase-config.js)":!user?"○ Entre como administrador":err?"⚠ "+err:"● Ao vivo · tempo real"+(ult?" · "+ult:"");
+function buscar(){}
+function conv(d){const dt=d.t&&d.t.toDate?d.t.toDate():null;return{id:d.id,ts:dt?dt.getTime():0,t:dt?dt.toLocaleString("pt-BR"):"",who:d.quem||"",dep:d.dep||"",imp:!!d.importado,v:[0,1,2].map(i=>code((d.votos||[])[i]))}}
+function init(){window.fbp.watch(u=>{user=u;unsubs.forEach(f=>f());unsubs=[];err="";
+ if(u)Object.keys(COL).forEach(tp=>unsubs.push(window.fbp.listen(COL[tp],docs=>{DATA[tp]=docs.map(conv).sort((a,b)=>a.ts-b.ts);ult=new Date().toLocaleTimeString("pt-BR");
+  const ed=document.activeElement&&/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);if(ed)$("live").textContent=liveTxt();else render()},e=>{err="Sem permissão para ler (publique as regras do Firestore e entre como administrador)";render()})));
+ render()})}
+function loginHtml(){return !window.fbp?'<div class="card"><h2>Firebase não configurado</h2><p>Cole as chaves do seu projeto em <b>firebase-config.js</b> (veja o LEIA-ME).</p></div>':'<div class="card" style="max-width:420px;margin:20px auto"><h2>Entrar como administrador</h2><label>E-mail<br><input id="em" type="email" autocomplete="username" style="width:100%"></label><br><label>Senha<br><input id="se" type="password" autocomplete="current-password" style="width:100%" onkeydown="if(event.key===\'Enter\')entrar()"></label><p class="mut" id="er"></p><button class="btn" onclick="entrar()">Entrar</button> <button class="btn s" onclick="demo=true;render()">Ver demonstração</button></div>'}
+async function entrar(){try{await window.fbp.login($("em").value.trim(),$("se").value)}catch(e){$("er").textContent="Não foi possível entrar. Confira o e-mail e a senha."}}
+function vLive(){return '<div class="card"><h2>🔴 Tempo real (Firebase)</h2><p class="mut" style="margin-top:0">'+(user?'Conectado como <b>'+esc(user.email||"")+'</b>. Os votos aparecem aqui assim que são enviados.':'Não conectado.')+'</p><button class="btn s" onclick="window.fbp.logout()">Sair</button></div><div style="height:12px"></div><div class="card"><h2>📤 Levar votos do Jotform para o Firebase</h2><p class="mut" style="margin-top:0">Baixe a planilha de cada formulário no Jotform (Caixa de Envios → Baixar → Excel) e escolha aqui, um arquivo por vez. Cada pessoa vira um registro e <b>não poderá votar de novo</b>. Faça uma vez só por arquivo.</p><label class="drop" for="arq2">📥 Escolher planilha do Jotform<input id="arq2" type="file" accept=".xlsx,.xls,.csv" hidden onchange="migrar(this.files[0])"></label><p id="msg2"></p></div>'}
+function migrar(f){if(!f||!user)return;const r=new FileReader(),ext=/\.csv$/i.test(f.name),M=$("msg2");
+ r.onload=async()=>{try{const wb=XLSX.read(r.result,{type:ext?"string":"array",cellDates:true});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:""});
+  const H=rows[0].map(norm),ix=re=>H.findIndex(h=>re.test(h));
+  const vol=ix(/quem e voce|lider/)>=0&&ix(/^1\D{0,2}voto/)>=0,tp=vol?"voluntarios":"lideres",T=TIPOS[tp];
+  const w=vol?ix(/quem e voce/):ix(/nome completo/),dp=ix(/departamento/),t=ix(/data|date/),vi=[1,2,3].map(k=>ix(new RegExp("^"+k+"\\D{0,2}voto")));
+  const out=vol?ix(/nome.*lista/):-1;
+  if(w<0||vi.some(x=>x<0))throw new Error("Colunas não reconhecidas");
+  const usados=new Set(DATA[tp].filter(x=>!x.imp).map(x=>x.id));let n=0;
+  for(const x of rows.slice(1).filter(x=>x.some(c=>String(c).trim()))){
+   let quem=String(x[w]).trim();if(vol&&/^outro/i.test(norm(quem))&&out>=0&&String(x[out]).trim())quem="Outro: "+String(x[out]).trim();
+   const base=slug(quem)||"sem-nome";let id=base,k=1;while(usados.has(id)||vistos.has(tp+id))id=base+"-"+(++k);vistos.add(tp+id);
+   const votos=vi.map(j=>{const c=code(x[j]);return c==="B"?"Voto em branco":c==="N"?"Voto nulo":c?c+" - "+((T.c[c]||{}).nome||""):""});
+   const d=t>=0?new Date(String(x[t]).replace(" ","T")):null;
+   await window.fbp.put(COL[tp],id,{quem,dep:dp>=0?String(x[dp]).trim():"",votos,t:d&&!isNaN(d)?d:new Date(),importado:true});
+   M.textContent="Enviando… "+(++n);}
+  M.innerHTML='<span class="tag">Pronto: '+n+' votos de "'+T.nome+'" enviados ao Firebase.</span>'}catch(e){M.innerHTML='<span class="tag e">Não consegui ('+esc(e.message)+')</span>'}};
+ ext?r.readAsText(f,"UTF-8"):r.readAsArrayBuffer(f)}
+const vistos=new Set();
+const slug=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+window.addEventListener("fbp",()=>{if(window.fbp)init()});if(window.fbp)init();
+render();
+</script>
+<script src="../firebase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,onSnapshot,query,orderBy,doc,deleteDoc,setDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+if(!/COLE/.test(FIREBASE_CONFIG.apiKey)){const auth=getAuth(initializeApp(FIREBASE_CONFIG)),db=getFirestore(auth.app);
+window.fbp={login:(e,s)=>signInWithEmailAndPassword(auth,e,s),logout:()=>signOut(auth),watch:cb=>onAuthStateChanged(auth,cb),
+listen:(c,ok,er)=>onSnapshot(query(collection(db,c),orderBy("t","desc")),s=>ok(s.docs.map(d=>({id:d.id,...d.data()}))),er),
+del:(c,id)=>deleteDoc(doc(db,c,id)),put:(c,id,d)=>setDoc(doc(db,c,id),d)}}
+window.dispatchEvent(new Event("fbp"));
+</script>
+</body></html>
