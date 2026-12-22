@@ -58,6 +58,11 @@ input,select,textarea{color-scheme:dark}
 .seg button.on{background:rgba(232,135,58,.18)}
 .pod div{background:rgba(232,135,58,.14)}
 .drop{border-color:var(--amb)}
+/* modo claro, só dentro do app quando a pessoa usa o app no claro */
+:root:root:root:root[data-theme="light"]{color-scheme:light;--ink:#162e33;--bg:#f6efe3;--card:rgba(255,255,255,.82);--tx:#162e33;--mut:#56686a;--line:rgba(22,46,51,.18);--ok:#1e7a52;--bad:#b5412d}
+html[data-theme="light"],html[data-theme="light"] body{background:#f6efe3}
+html[data-theme="light"] .seg button.on{color:#a84a0c}html[data-theme="light"] :is(input,select,textarea){color-scheme:light;background:#fff}
+html[data-theme="light"] .er{color:#a53420}
 /* aberto dentro do app VerboMarcolândia */
 body.app header{display:none}body.app main{padding-top:10px}
 body.leitura [onclick^="excluir"],body.leitura [onclick^="restaurar"]{display:none}
@@ -75,7 +80,7 @@ const TIPOS={lideres:{nome:"Liderados → Líderes",cand:"líder",c:Object.fromE
 const $=id=>document.getElementById(id);
 /* Dentro do app: entra com o acesso que o app liberou (leitura ou administrador), sem tela de login */
 const APP=new URLSearchParams(location.search).has("app");let NIVEL="admin";
-if(APP){document.documentElement.dataset.theme="dark";document.body.classList.add("app")}
+if(APP){document.documentElement.dataset.theme=new URLSearchParams(location.search).has("claro")?"light":"dark";document.body.classList.add("app")}
 const norm=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let tipo="lideres",aba="apuracao",demo=false,busca="",DATA={lideres:[],voluntarios:[]},ESP={lideres:"",voluntarios:"33"};
