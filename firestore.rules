@@ -8,9 +8,8 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['quem','dep','votos','outro','t'])
         && request.resource.data.votos is list && request.resource.data.votos.size() == 3
         && request.resource.data.quem is string && request.resource.data.quem.size() < 100;
-      // Ler: quem o app liberou (leitura ou admin). Apagar, alterar e importar: só admin.
-      allow read: if request.auth != null && request.auth.token.nivel in ['leitura', 'admin'];
-      allow create, update, delete: if request.auth != null && request.auth.token.nivel == 'admin';
+      // Ler, apagar, alterar e importar: só admin. Quem tem leitura recebe os votos pelo app, sem nomes.
+      allow read, create, update, delete: if request.auth != null && request.auth.token.nivel == 'admin';
     }
   }
 }

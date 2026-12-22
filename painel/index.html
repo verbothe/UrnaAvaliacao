@@ -116,7 +116,8 @@ function vApuracao(){const d=calc(),T=TIPOS[tipo],n=d.S.length,esp=+ESP[tipo]||0
  h+='<div class="card" style="margin-top:12px"><h2>Apuração por '+T.cand+' <small>(% sobre votos válidos)</small></h2>'+d.rank.map((x,i)=>'<div class="row'+(i<3&&x.votos?' top':'')+'"><div class="av">'+esc(x.nome[0])+'</div><div class="nm"><b>'+x.n+'</b> '+esc(x.nome)+(i<3&&x.votos?'<span class="sel">TOP '+(i+1)+'</span>':'')+(x.dep?'<small>'+esc(x.dep)+'</small>':'')+'</div><div class="bw"><i style="width:'+(mx?x.votos/mx*100:0)+'%"></i></div><div class="v">'+x.votos+' · '+pct(x.votos,d.valid)+'</div></div>').join("")+'</div>';
  return h}
 function vPart(){const d=calc(),S=d.S,n=S.length;let h='<div class="card"><h2>Participação esperada</h2><label>Total esperado de participantes: <input type="number" min="0" id="esp" value="'+esc(ESP[tipo])+'" style="width:100px" onchange="setEsp(this.value)"></label></div>';
- if(tipo==="voluntarios"){const v=LID.map(x=>({n:x[0],ok:S.some(s=>s.who===x[0])}));const ok=v.filter(x=>x.ok).length;
+ if(tipo==="voluntarios"&&NIVEL!=="admin")h+='<p class="mut">'+n+(n===1?' líder já votou.</p>':' líderes já votaram.</p>');
+ else if(tipo==="voluntarios"){const v=LID.map(x=>({n:x[0],ok:S.some(s=>s.who===x[0])}));const ok=v.filter(x=>x.ok).length;
   h+='<div class="card" style="margin-top:12px"><h2>Líderes que já votaram: '+ok+' de '+v.length+' ('+pct(ok,v.length)+')</h2><div class="bw" style="height:14px;background:rgba(128,128,128,.2);border-radius:8px;overflow:hidden"><i style="display:block;height:100%;width:'+(ok/v.length*100)+'%;background:var(--ok)"></i></div><div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">'+v.map(x=>'<span class="tag '+(x.ok?'o':'w')+'">'+(x.ok?'✓ ':'⏳ ')+esc(x.n)+'</span>').join("")+'</div></div>'}
  else{const m={};S.forEach(s=>{m[s.dep||"(sem departamento)"]=(m[s.dep||"(sem departamento)"]||0)+1});const e=Object.entries(m).sort((a,b)=>b[1]-a[1]),mx=e[0]?e[0][1]:0;
   h+='<div class="card" style="margin-top:12px"><h2>Participantes por departamento</h2>'+(e.length?e.map(x=>'<div class="row"><div class="nm" style="flex-basis:34%">'+esc(x[0])+'</div><div class="bw"><i style="width:'+x[1]/mx*100+'%"></i></div><div class="v">'+x[1]+'</div></div>').join(""):'<p class="mut">Sem dados.</p>')+'</div>'}
@@ -161,7 +162,7 @@ function render(){
  if(!user&&!demo){$('live').textContent=liveTxt();$('seg').innerHTML='';$('tabs').innerHTML='';$('dem').innerHTML='';$('view').innerHTML=loginHtml();return}
  $("live").textContent=liveTxt();
  $("seg").innerHTML=Object.entries(TIPOS).map(([k,v])=>'<button class="'+(k===tipo?'on':'')+'" onclick="tipo=\''+k+'\';render();buscar(tipo)">'+v.nome+'</button>').join("");
- $("tabs").innerHTML=ABAS.filter(a=>NIVEL==="admin"||a[0]!=="dados").map(a=>'<button class="'+(a[0]===aba?'on':'')+'" onclick="aba=\''+a[0]+'\';render()">'+a[1]+'</button>').join("");
+ $("tabs").innerHTML=ABAS.filter(a=>NIVEL==="admin"||a[0]==="apuracao"||a[0]==="part").map(a=>'<button class="'+(a[0]===aba?'on':'')+'" onclick="aba=\''+a[0]+'\';render()">'+a[1]+'</button>').join("");
  $("dem").innerHTML=demo?'<div class="dem">MODO DEMONSTRAÇÃO · dados fictícios, só para ver o painel. Em Dados, saia da demonstração.</div>':"";
  $("view").innerHTML={apuracao:vApuracao,part:vPart,reg:vReg,al:vAl,dados:()=>vLive()+'<div style="height:12px"></div>'+vDados()}[aba]()}
 const COL={lideres:"votos_liderados",voluntarios:"votos_voluntarios"};
@@ -169,9 +170,14 @@ let ult="",err="",user=null,unsubs=[];
 const liveTxt=()=>!window.fbp?"○ Firebase não configurado (firebase-config.js)":!user?"○ Entre como administrador":err?"⚠ "+err:"● Ao vivo · tempo real"+(ult?" · "+ult:"");
 function buscar(){}
 function conv(d){const dt=d.t&&d.t.toDate?d.t.toDate():null;return{id:d.id,ts:dt?dt.getTime():0,t:dt?dt.toLocaleString("pt-BR"):"",who:d.quem||"",dep:d.dep||"",imp:!!d.importado,v:[0,1,2].map(i=>code((d.votos||[])[i]))}}
+/* Leitura: o app entrega os votos sem nomes e fora de ordem; atualiza a cada 30 s */
+async function leitura(){NIVEL="leitura";document.body.classList.add("leitura");
+ const puxa=async()=>{const r=await parent.urnaVotos();Object.keys(COL).forEach(tp=>{DATA[tp]=r[tp].votos.map((v,i)=>({id:"a"+i,ts:0,t:"",who:"",dep:r[tp].deps[i],v}))});ult=new Date().toLocaleTimeString("pt-BR");user={email:""};
+  if(document.activeElement&&document.activeElement.id==="esp")$("live").textContent=liveTxt();else render()};
+ await puxa();setInterval(()=>puxa().catch(()=>{}),30000)}
 function init(){
- if(APP&&!window.__appTk){window.__appTk=1;try{parent.urnaToken().then(t=>window.fbp.token(t)).catch(e=>{err=String(e&&e.message||e);render()})}catch(e){err="Abra o painel pelo app.";render()}}
- window.fbp.watch(async u=>{if(u&&APP){try{NIVEL=(await window.fbp.nivel())||"leitura"}catch(e){NIVEL="leitura"}document.body.classList.toggle("leitura",NIVEL!=="admin");if(NIVEL!=="admin"&&aba==="dados")aba="apuracao"}
+ if(APP&&!window.__appTk){window.__appTk=1;try{parent.urnaToken().then(d=>d.token?window.fbp.token(d.token):leitura()).catch(e=>{err=String(e&&e.message||e);render()})}catch(e){err="Abra o painel pelo app.";render()}}
+ window.fbp.watch(async u=>{if(APP&&!u)return;if(u&&APP){try{NIVEL=(await window.fbp.nivel())||"leitura"}catch(e){NIVEL="leitura"}document.body.classList.toggle("leitura",NIVEL!=="admin");if(NIVEL!=="admin"&&aba==="dados")aba="apuracao"}
  user=u;unsubs.forEach(f=>f());unsubs=[];err="";
  if(u)Object.keys(COL).forEach(tp=>unsubs.push(window.fbp.listen(COL[tp],docs=>{DATA[tp]=docs.map(conv).sort((a,b)=>a.ts-b.ts);ult=new Date().toLocaleTimeString("pt-BR");
   const ed=document.activeElement&&/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);if(ed)$("live").textContent=liveTxt();else render()},e=>{err="Sem permissão para ler (publique as regras do Firestore e entre como administrador)";render()})));
