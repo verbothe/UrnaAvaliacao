@@ -22,3 +22,6 @@ Abra `/painel/`, entre, aba **Dados → Levar votos do Jotform**. Escolha as pla
 
 ## Liberar alguém para votar de novo
 No painel, aba Registros → Excluir → "apagar definitivamente". No celular da pessoa, abra o link com `?liberar=verbo21`.
+
+## Painel dentro do app VerboMarcolândia
+Em Perfil → Acessos da urna, o administrador do app escolhe quem vê o painel (leitura ou administrador). O app abre `/painel/?app=1` com um token do Firebase que leva o nível (`nivel`), e as regras do Firestore conferem esse nível. "Configurar o painel" no app publica as regras e mantém o login antigo do painel como administrador.

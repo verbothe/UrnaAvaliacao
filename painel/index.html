@@ -58,6 +58,9 @@ input,select,textarea{color-scheme:dark}
 .seg button.on{background:rgba(232,135,58,.18)}
 .pod div{background:rgba(232,135,58,.14)}
 .drop{border-color:var(--amb)}
+/* aberto dentro do app VerboMarcolândia */
+body.app header{display:none}body.app main{padding-top:10px}
+body.leitura [onclick^="excluir"],body.leitura [onclick^="restaurar"]{display:none}
 </style></head><body>
 <header><img class="lg" src="../logo-branca.png" alt="Uma Nova História"><h1>Igreja Verbo da Vida - Marcolândia/PI</h1><p>Painel de apuração · uso exclusivo do responsável</p></header>
 <main>
@@ -70,11 +73,14 @@ const VOL=[{"n":"01","nome":"Ana Paula","deps":["Louvor"]},{"n":"02","nome":"Dhj
 const LID=[["Oseias (Discipulado e Consolidar)","Oseias"],["Ariane (Discipulado e Consolidar)","Arianne Carvalho"],["Felipe (Casais)","Felipe"],["Morgana (Casais)","Morgana Evellyn"],["Queila (Diáconos e Eventos)","Queila"],["Wilson (Diáconos)","Wilson"],["Breno (Acolhe/Evangelismo)","Breno Ricardo"],["Rebeca (Acolhe/Evangelismo)",null],["Dhjuam (Abraço)","Dhjuam Pablo"],["Mariana (Abraço)","Mariana"],["Adairlan (MOVE)",null],["Aline (MOVE)","Aline"],["Emanuel (WAVE)","Emanuel Duarte"],["Mona (WAVE)","Mona"],["Venicius (Verbo Criança)","Venicius Rodrigues"],["Bruna (Verbo Criança)",null],["Igor (Comunicação)",null],["Vanessa (Comunicação)","Vanessa"],["Samy (Comunicação)","Samy Campos"],["Jonas (Louvor)","Jonas"],["Gil (Social)","Gil"],["Erlania (Social)",null],["Milene (Verbo Shop)","Milene"],["Aparecida (Verbo Café)","Aparecida"],["Maila (Connecte)","Maila Arlete"],["Delzuite (Oração)","Delzuite"],["Edna Gardênia (Oração e Mulheres)","Gardênia"],["Janaína (Mulheres)",null],["Maycon (Gestão de Culto)","Maycon"],["Érika (Gestão de Culto)","Érika Hioanny"],["Roberio (Guardiões)","Roberio"],["Sandro (Trânsito)","Sandro"],["Paullo Rossi (Homens)","Paulo Rossi"]];
 const TIPOS={lideres:{nome:"Liderados → Líderes",cand:"líder",c:Object.fromEntries(LEADERS.map(x=>[x.n,x]))},voluntarios:{nome:"Líderes → Voluntários",cand:"voluntário",c:Object.fromEntries(VOL.map(x=>[x.n,{n:x.n,nome:x.nome,dep:x.deps.join(", ")}]))}};
 const $=id=>document.getElementById(id);
+/* Dentro do app: entra com o acesso que o app liberou (leitura ou administrador), sem tela de login */
+const APP=new URLSearchParams(location.search).has("app");let NIVEL="admin";
+if(APP){document.documentElement.dataset.theme="dark";document.body.classList.add("app")}
 const norm=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let tipo="lideres",aba="apuracao",demo=false,busca="",DATA={lideres:[],voluntarios:[]},ESP={lideres:"",voluntarios:"33"};
 try{const s=localStorage.getItem("painel_v1");if(s){const o=JSON.parse(s);DATA=o.d||DATA;ESP=o.e||ESP}}catch(e){}
-const salvar=()=>{try{localStorage.setItem("painel_v1",JSON.stringify({d:DATA,e:ESP}))}catch(e){}};
+const salvar=()=>{try{localStorage.setItem("painel_v1",JSON.stringify({d:APP?undefined:DATA,e:ESP}))}catch(e){}};
 /* demonstração */
 function mkDemo(){let s=7;const r=n=>{s=(s*9301+49297)%233280;return Math.floor(s/233280*n)};const D={lideres:[],voluntarios:[]};
  const deps=[...new Set(VOL.flatMap(x=>x.deps))];
@@ -127,7 +133,7 @@ function vReg(){const d=calc();alertas(d.S);const nh=subs().length-d.S.length;
  return '<div class="card"><h2>Formulários preenchidos ('+d.S.length+(nh?' + '+nh+' fora da contagem':'')+')</h2><p class="mut" style="margin-top:0">Use <b>Excluir</b> para tirar um voto da contagem. Você pode restaurá-lo depois.</p><input type="search" id="bq" placeholder="🔍 Buscar nome, departamento ou voto" value="'+esc(busca)+'" oninput="busca=this.value;rr()" style="width:100%;margin-bottom:8px"><div class="tw" id="tb">'+tabela(rowsAll())+'</div></div>'}
 function tabela(rows){return '<table><tr><th>#</th><th>Data</th><th>Quem votou</th><th>1º</th><th>2º</th><th>3º</th><th>Conferência</th><th></th></tr>'+(rows.length?rows.map(x=>{const h=oculto(x.s),st=h?' style="opacity:.5;text-decoration:line-through"':'';return '<tr><td>'+(x.i+1)+'</td><td>'+esc(x.s.t||"")+'</td><td'+st+'>'+esc(x.s.who)+(x.s.dep?'<br><small>'+esc(x.s.dep)+'</small>':'')+'</td>'+x.s.v.map(c=>'<td'+st+'>'+esc(nomeV(c))+'</td>').join("")+'<td>'+(h?'<span class="tag w">fora da contagem</span>':((x.s._a||[]).map(f=>'<span class="tag e">'+f+'</span>').join("")||'<span class="tag o">ok</span>'))+'</td><td>'+(h?'<button class="btn s" onclick="restaurar('+x.i+')">Restaurar</button>':'<button class="btn s" onclick="excluir('+x.i+')">Excluir</button>')+'</td></tr>'}).join(""):'<tr><td colspan="8" class="mut">Nenhum registro.</td></tr>')+'</table>'}
 function rr(){const d=calc();alertas(d.S);$("tb").innerHTML=tabela(rowsAll())}
-async function excluir(i){
+async function excluir(i){if(NIVEL!=="admin")return;
  const s=subs()[i];if(!s)return;
  if(!confirm("Tirar este voto da contagem?\n\n"+s.who+(s.t?" · "+s.t:"")+"\n\nVocê pode restaurá-lo depois na aba Registros."))return;
  const k=hk();(HIDE[k]=HIDE[k]||{})[chave(s)]=1;salvarH();
@@ -135,7 +141,7 @@ async function excluir(i){
   try{await window.fbp.del(COL[tipo],s.id);delete HIDE[k][chave(s)];salvarH();alert("Voto apagado. Esta pessoa já pode votar de novo.")}catch(e){alert("Não consegui apagar ("+(e.message||"falha")+"). O voto continua fora da contagem do painel.")}
  }
  render()}
-function restaurar(i){const s=subs()[i],k=hk();if(s&&HIDE[k]){delete HIDE[k][chave(s)];salvarH();render()}}
+function restaurar(i){if(NIVEL!=="admin")return;const s=subs()[i],k=hk();if(s&&HIDE[k]){delete HIDE[k][chave(s)];salvarH();render()}}
 function vAl(){const A=alertas(calc().S);return '<div class="card"><h2>Conferência: possíveis irregularidades ('+A.length+')</h2><p class="mut" style="margin-top:0">Nome repetido, mesmo '+TIPOS[tipo].cand+' em dois votos, votos incompletos'+(tipo==="voluntarios"?" e líder votando em si mesmo":"")+'. É um aviso para você conferir, não uma anulação automática.</p>'+(A.length?'<div class="tw"><table><tr><th>#</th><th>Quem</th><th>Avisos</th></tr>'+A.map(a=>'<tr><td>'+(a.i+1)+'</td><td>'+esc(a.s.who)+'</td><td>'+a.f.map(f=>'<span class="tag e">'+f+'</span>').join("")+'</td></tr>').join("")+'</table></div>':'<p><span class="tag o">Nada a conferir</span></p>')+'</div>'}
 function vDados(){const n=k=>DATA[k].length;return '<div class="grid two"><div class="card"><h2>Importar dados do Jotform</h2><p class="mut" style="margin-top:0">No Jotform, abra o formulário → <b>Caixa de Envios → Baixar → Excel ou CSV</b>. Depois escolha o arquivo aqui. Os dados ficam só neste navegador e não são enviados a ninguém. O painel reconhece sozinho de qual votação é o arquivo.</p><label class="drop" for="arq">📥 Escolher arquivo (.xlsx ou .csv)<input id="arq" type="file" accept=".xlsx,.xls,.csv" hidden onchange="imp(this.files[0])"></label><p id="msg"></p></div><div class="card"><h2>Dados carregados</h2><p>Liderados → Líderes: <b>'+n("lideres")+'</b> envios<br>Líderes → Voluntários: <b>'+n("voluntarios")+'</b> envios</p><button class="btn s" onclick="limpar()">Apagar dados deste navegador</button> <button class="btn" onclick="demo=!demo;render()">'+(demo?'Sair da demonstração':'Ver demonstração')+'</button></div></div>'}
 function limpar(){if(confirm("Apagar os dados carregados neste navegador?")){DATA={lideres:[],voluntarios:[]};salvar();render()}}
@@ -151,10 +157,11 @@ function imp(f){if(!f)return;const r=new FileReader(),ext=/\.csv$/i.test(f.name)
  ext?r.readAsText(f,"UTF-8"):r.readAsArrayBuffer(f)}
 const ABAS=[["apuracao","Apuração"],["part","Participação"],["reg","Registros"],["al","Conferência"],["dados","Dados"]];
 function render(){
+ if(!user&&!demo&&APP){$("seg").innerHTML="";$("tabs").innerHTML="";$("dem").innerHTML="";$("view").innerHTML='<div class="card" style="max-width:420px;margin:20px auto"><h2>'+(err?"Não foi possível abrir":"Conectando ao painel…")+'</h2><p class="mut">'+esc(err)+'</p></div>';return}
  if(!user&&!demo){$('live').textContent=liveTxt();$('seg').innerHTML='';$('tabs').innerHTML='';$('dem').innerHTML='';$('view').innerHTML=loginHtml();return}
  $("live").textContent=liveTxt();
  $("seg").innerHTML=Object.entries(TIPOS).map(([k,v])=>'<button class="'+(k===tipo?'on':'')+'" onclick="tipo=\''+k+'\';render();buscar(tipo)">'+v.nome+'</button>').join("");
- $("tabs").innerHTML=ABAS.map(a=>'<button class="'+(a[0]===aba?'on':'')+'" onclick="aba=\''+a[0]+'\';render()">'+a[1]+'</button>').join("");
+ $("tabs").innerHTML=ABAS.filter(a=>NIVEL==="admin"||a[0]!=="dados").map(a=>'<button class="'+(a[0]===aba?'on':'')+'" onclick="aba=\''+a[0]+'\';render()">'+a[1]+'</button>').join("");
  $("dem").innerHTML=demo?'<div class="dem">MODO DEMONSTRAÇÃO · dados fictícios, só para ver o painel. Em Dados, saia da demonstração.</div>':"";
  $("view").innerHTML={apuracao:vApuracao,part:vPart,reg:vReg,al:vAl,dados:()=>vLive()+'<div style="height:12px"></div>'+vDados()}[aba]()}
 const COL={lideres:"votos_liderados",voluntarios:"votos_voluntarios"};
@@ -162,7 +169,10 @@ let ult="",err="",user=null,unsubs=[];
 const liveTxt=()=>!window.fbp?"○ Firebase não configurado (firebase-config.js)":!user?"○ Entre como administrador":err?"⚠ "+err:"● Ao vivo · tempo real"+(ult?" · "+ult:"");
 function buscar(){}
 function conv(d){const dt=d.t&&d.t.toDate?d.t.toDate():null;return{id:d.id,ts:dt?dt.getTime():0,t:dt?dt.toLocaleString("pt-BR"):"",who:d.quem||"",dep:d.dep||"",imp:!!d.importado,v:[0,1,2].map(i=>code((d.votos||[])[i]))}}
-function init(){window.fbp.watch(u=>{user=u;unsubs.forEach(f=>f());unsubs=[];err="";
+function init(){
+ if(APP&&!window.__appTk){window.__appTk=1;try{parent.urnaToken().then(t=>window.fbp.token(t)).catch(e=>{err=String(e&&e.message||e);render()})}catch(e){err="Abra o painel pelo app.";render()}}
+ window.fbp.watch(async u=>{if(u&&APP){try{NIVEL=(await window.fbp.nivel())||"leitura"}catch(e){NIVEL="leitura"}document.body.classList.toggle("leitura",NIVEL!=="admin");if(NIVEL!=="admin"&&aba==="dados")aba="apuracao"}
+ user=u;unsubs.forEach(f=>f());unsubs=[];err="";
  if(u)Object.keys(COL).forEach(tp=>unsubs.push(window.fbp.listen(COL[tp],docs=>{DATA[tp]=docs.map(conv).sort((a,b)=>a.ts-b.ts);ult=new Date().toLocaleTimeString("pt-BR");
   const ed=document.activeElement&&/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);if(ed)$("live").textContent=liveTxt();else render()},e=>{err="Sem permissão para ler (publique as regras do Firestore e entre como administrador)";render()})));
  render()})}
@@ -195,10 +205,11 @@ render();
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getAuth,initializeAuth,inMemoryPersistence,onAuthStateChanged,signInWithEmailAndPassword,signInWithCustomToken,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,collection,onSnapshot,query,orderBy,doc,deleteDoc,setDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-if(!/COLE/.test(FIREBASE_CONFIG.apiKey)){const auth=getAuth(initializeApp(FIREBASE_CONFIG)),db=getFirestore(auth.app);
-window.fbp={login:(e,s)=>signInWithEmailAndPassword(auth,e,s),logout:()=>signOut(auth),watch:cb=>onAuthStateChanged(auth,cb),
+if(!/COLE/.test(FIREBASE_CONFIG.apiKey)){/* no app a sessão vive só enquanto o painel está aberto: retirar o acesso no app vale na próxima abertura */
+const fa=initializeApp(FIREBASE_CONFIG),auth=APP?initializeAuth(fa,{persistence:inMemoryPersistence}):getAuth(fa),db=getFirestore(auth.app);
+window.fbp={login:(e,s)=>signInWithEmailAndPassword(auth,e,s),token:t=>signInWithCustomToken(auth,t),nivel:()=>auth.currentUser.getIdTokenResult().then(r=>r.claims.nivel),logout:()=>signOut(auth),watch:cb=>onAuthStateChanged(auth,cb),
 listen:(c,ok,er)=>onSnapshot(query(collection(db,c),orderBy("t","desc")),s=>ok(s.docs.map(d=>({id:d.id,...d.data()}))),er),
 del:(c,id)=>deleteDoc(doc(db,c,id)),put:(c,id,d)=>setDoc(doc(db,c,id),d)}}
 window.dispatchEvent(new Event("fbp"));

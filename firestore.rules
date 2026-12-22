@@ -1,15 +1,16 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Qualquer pessoa pode CRIAR um voto (nunca ler, alterar ou apagar). Como o código do documento é o nome,
-    // um segundo voto do mesmo nome vira "alteração" e é recusado.
+    // Qualquer pessoa pode CRIAR um voto (nunca ler, alterar ou apagar). O código do documento é o nome,
+    // então um segundo voto do mesmo nome vira "alteração" e é recusado.
     match /{col}/{id} {
       allow create: if (col == 'votos_liderados' || col == 'votos_voluntarios')
         && request.resource.data.keys().hasOnly(['quem','dep','votos','outro','t'])
         && request.resource.data.votos is list && request.resource.data.votos.size() == 3
         && request.resource.data.quem is string && request.resource.data.quem.size() < 100;
-      // Só o administrador (logado) lê, apaga, altera e importa.
-      allow read, write: if request.auth != null;
+      // Ler: quem o app liberou (leitura ou admin). Apagar, alterar e importar: só admin.
+      allow read: if request.auth != null && request.auth.token.nivel in ['leitura', 'admin'];
+      allow create, update, delete: if request.auth != null && request.auth.token.nivel == 'admin';
     }
   }
 }
